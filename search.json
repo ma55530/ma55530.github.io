@@ -1,26 +1,5 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Matija Akrap",
-    "section": "",
-    "text": "I am a Data Science master’s student at the Faculty of Electrical Engineering and Computing (FER), University of Zagreb. For the 2026/27 academic year I am on exchange at KU Leuven.\nI am interested in machine learning, more specifically deep learning and natural language processing. It is important to achieve an understanding and interpretability of how frontier AI models are trained, on how they think, reason and make decisions, ensuring that their internal processes are transparent, reliable, and aligned with human values.\n\nEmail GitHub LinkedIn X CV"
-  },
-  {
-    "objectID": "index.html#news",
-    "href": "index.html#news",
-    "title": "Matija Akrap",
-    "section": "News",
-    "text": "News\n\n\nSep 2026 Started a one-year exchange at KU Leuven.\nJul 2026 Finished my BSc in Computing at FER.\nJul 2026 Our paper on detecting evasive answers in political Q&A was published at SemEval 2026 (ACL 2026)."
-  },
-  {
-    "objectID": "index.html#recent-writing",
-    "href": "index.html#recent-writing",
-    "title": "Matija Akrap",
-    "section": "Recent writing",
-    "text": "Recent writing\n\n\n\n\n\n\n\n\n\n\nSame world, different senses\n\n\n\nWhat happens when you show an LLM a horse as 3,072 numbers? I tested whether models can read, draw and edit pictures and 3D shapes from plain text, and what that says about the Platonic Representation Hypothesis.\n\n\n\n\n\n\nNov 9, 2026\n\n\n25 min read\n\n\n\n\n\nNo matching items\n\nAll posts →"
-  },
-  {
     "objectID": "cv.html",
     "href": "cv.html",
     "title": "Curriculum Vitae",
@@ -60,7 +39,7 @@
     "href": "cv.html#projects",
     "title": "Curriculum Vitae",
     "section": "Projects",
-    "text": "Projects\nPersonal Language Model · PyTorch, QLoRA, mlx-lm · GitHub\n\nBuilt a training set from my own WhatsApp and Instagram messages.\nPre-trained a GPT-style model from scratch, then QLoRA fine-tuned Ministral-8B to write in my style.\n\nDobby: Movie & TV Recommendation Platform · PyTorch, pgvector · GitHub\n\nLed a 7-person team building a social platform for rating, tracking and recommending films and shows.\nBuilt a hybrid recommender combining PyTorch matrix factorization with genre embeddings on 23.6M ratings.\nSolved user cold start by mapping genre picks into the embedding space, with pgvector and fuzzy-logic ranking.\n\nLast Translation Benchmark · contributor · Paper\n\nWrote EN–HR cases using dialects, false friends and numerals that break 8+ of 10 top MT systems."
+    "text": "Projects\nJ++ Workspace Lenses for OLMo-3-7B-Instruct · Hugging Face · SFT · DPO\n\nReleased full-layer (0–30) lenses for the SFT and DPO checkpoints, with 56.1% / 50.1% held-out Recall@10.\n\nPersonal Language Model · PyTorch, QLoRA, mlx-lm · GitHub\n\nBuilt a training set from my own WhatsApp and Instagram messages.\nPre-trained a GPT-style model from scratch, then QLoRA fine-tuned Ministral-8B to write in my style.\n\nDobby: Movie & TV Recommendation Platform · PyTorch, pgvector · GitHub\n\nLed a 7-person team building a social platform for rating, tracking and recommending films and shows.\nBuilt a hybrid recommender combining PyTorch matrix factorization with genre embeddings on 23.6M ratings.\nSolved user cold start by mapping genre picks into the embedding space, with pgvector and fuzzy-logic ranking.\n\nLast Translation Benchmark · contributor · Paper\n\nWrote EN–HR cases using dialects, false friends and numerals that break 8+ of 10 top MT systems."
   },
   {
     "objectID": "cv.html#industry-and-teaching-experience",
@@ -77,11 +56,25 @@
     "text": "Skills\nProgramming: Python, C/C++, Java, R, SQL, TypeScript, JavaScript\nML & Data: PyTorch, Hugging Face Transformers, scikit-learn, NumPy, pandas, fine-tuning\nEngineering: Git, Linux, Bash, Angular, React, Spring Boot\nSpoken languages: Croatian (native), English (C1)"
   },
   {
-    "objectID": "blog.html",
-    "href": "blog.html",
-    "title": "Blog",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Matija Akrap",
     "section": "",
-    "text": "Same world, different senses\n\n\n\ninterpretability\n\n\n\n\nWhat happens when you show an LLM a horse as 3,072 numbers? I tested whether models can read, draw and edit pictures and 3D shapes from plain text, and what that says about the Platonic Representation Hypothesis.\n\n\n\n\n\n\nNov 9, 2026\n\n\n25 min read\n\n\n\n\n\nNo matching items"
+    "text": "I am a Data Science master’s student at the Faculty of Electrical Engineering and Computing (FER), University of Zagreb. For the 2026/27 academic year I am on exchange at KU Leuven.\nI am interested in machine learning, more specifically deep learning and natural language processing. It is important to achieve an understanding and interpretability of how frontier AI models are trained, on how they think, reason and make decisions, ensuring that their internal processes are transparent, reliable, and aligned with human values.\n\nEmail GitHub LinkedIn X CV"
+  },
+  {
+    "objectID": "index.html#news",
+    "href": "index.html#news",
+    "title": "Matija Akrap",
+    "section": "News",
+    "text": "News\n\n\nDec 2026 Released full-layer (0–30) J++ workspace lenses for OLMo-3-7B-Instruct SFT and DPO on Hugging Face (56.1% / 50.1% held-out Recall@10).\nSep 2026 Started a one-year exchange at KU Leuven.\nJul 2026 Finished my BSc in Computing at FER.\nJul 2026 Our paper on detecting evasive answers in political Q&A was published at SemEval 2026 (ACL 2026)."
+  },
+  {
+    "objectID": "index.html#recent-writing",
+    "href": "index.html#recent-writing",
+    "title": "Matija Akrap",
+    "section": "Recent writing",
+    "text": "Recent writing\n\n\n\n\n\n\n\n\n\n\nSame world, different senses\n\n\n\nWhat happens when you show an LLM a horse as 3,072 numbers? I tested whether models can read, draw and edit pictures and 3D shapes from plain text, and what that says about the Platonic Representation Hypothesis.\n\n\n\n\n\n\nNov 9, 2026\n\n\n25 min read\n\n\n\n\n\nNo matching items\n\nAll posts →"
   },
   {
     "objectID": "posts/same-world-different-senses/index.html",
@@ -110,5 +103,12 @@
     "title": "Publications",
     "section": "",
     "text": "FER at SemEval-2026 Task 6: Analysis of Different Approaches to Unmasking Political Question Evasions\nMatija Akrap, Andrija Bilić, Roko Šimpraga, Fran Račić, Luka Čuturilo\nProceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026), co-located with ACL 2026, pp. 30–36\nFine-tuned transformer models to detect evasive answers in political question–answer dialogues (CLARITY shared task).\npaper bibtex"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "Same world, different senses\n\n\n\ninterpretability\n\n\n\n\nWhat happens when you show an LLM a horse as 3,072 numbers? I tested whether models can read, draw and edit pictures and 3D shapes from plain text, and what that says about the Platonic Representation Hypothesis.\n\n\n\n\n\n\nNov 9, 2026\n\n\n25 min read\n\n\n\n\n\nNo matching items"
   }
 ]

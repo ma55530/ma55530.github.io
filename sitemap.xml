@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ma55530.github.io/index.html</loc>
-    <lastmod>2026-11-09T13:55:18.696Z</lastmod>
-  </url>
-  <url>
     <loc>https://ma55530.github.io/cv.html</loc>
-    <lastmod>2026-11-09T13:55:18.682Z</lastmod>
+    <lastmod>2026-12-17T00:06:56.136Z</lastmod>
   </url>
   <url>
-    <loc>https://ma55530.github.io/blog.html</loc>
-    <lastmod>2026-11-09T13:55:18.682Z</lastmod>
+    <loc>https://ma55530.github.io/index.html</loc>
+    <lastmod>2026-12-17T00:06:56.148Z</lastmod>
   </url>
   <url>
     <loc>https://ma55530.github.io/posts/same-world-different-senses/index.html</loc>
-    <lastmod>2026-11-09T13:55:18.698Z</lastmod>
+    <lastmod>2026-12-17T00:06:56.150Z</lastmod>
   </url>
   <url>
     <loc>https://ma55530.github.io/publications.html</loc>
-    <lastmod>2026-11-09T13:55:18.698Z</lastmod>
+    <lastmod>2026-12-17T00:06:56.150Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ma55530.github.io/blog.html</loc>
+    <lastmod>2026-12-17T00:06:56.136Z</lastmod>
   </url>
 </urlset>

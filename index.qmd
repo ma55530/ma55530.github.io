@@ -41,6 +41,7 @@ ensuring that their internal processes are transparent, reliable, and aligned wi
 ## News
 
 ::: {.news-list}
+- [Dec 2026]{.date} [Released full-layer (0–30) J++ workspace lenses for OLMo-3-7B-Instruct [SFT](https://huggingface.co/guy2vec/Olmo-3-7B-Instruct-SFT-jpp-lens) and [DPO](https://huggingface.co/guy2vec/Olmo-3-7B-Instruct-DPO-jpp-lens) on Hugging Face (56.1% / 50.1% held-out Recall@10).]{.news-text}
 - [Sep 2026]{.date} [Started a one-year exchange at KU Leuven.]{.news-text}
 - [Jul 2026]{.date} [Finished my BSc in Computing at FER.]{.news-text}
 - [Jul 2026]{.date} [[Our paper](https://aclanthology.org/2026.semeval-1.5/) on detecting evasive answers in political Q&A was published at SemEval 2026 (ACL 2026).]{.news-text}

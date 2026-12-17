@@ -44,6 +44,10 @@ SemEval-2026 Task 6, research project in the Project R course, FER · Zagreb, Cr
 
 ## Projects
 
+**J++ Workspace Lenses for OLMo-3-7B-Instruct** · Hugging Face · [SFT](https://huggingface.co/guy2vec/Olmo-3-7B-Instruct-SFT-jpp-lens) · [DPO](https://huggingface.co/guy2vec/Olmo-3-7B-Instruct-DPO-jpp-lens)
+
+- Released full-layer (0–30) lenses for the SFT and DPO checkpoints, with 56.1% / 50.1% held-out Recall@10.
+
 **Personal Language Model** · PyTorch, QLoRA, mlx-lm · [GitHub](https://github.com/ma55530/LLM-from-scratch)
 
 - Built a training set from my own WhatsApp and Instagram messages.

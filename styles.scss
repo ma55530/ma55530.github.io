@@ -337,6 +337,27 @@ body.home-artwork::before {
 }
 @media print { body.home-artwork::before { display: none; } .home-artwork #title-block-header { padding-top: 0; } }
 
+// "Senses" (files/senses.js): the same painting, drawn on a canvas that turns it
+// into pixels and numbers. Same place as the still painting above, which stays
+// as the fallback without JS and is hidden once the canvas is ready.
+body.has-senses::before { display: none; }
+#senses-canvas {
+  position: absolute; z-index: -1; top: 76px; right: 0;
+  width: max(0px, calc((100% - 680px) / 2 + var(--art-inset))); height: var(--art-height);
+  -webkit-mask-image: linear-gradient(to right, transparent 27%, #000 50%), linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 27%, #000 50%), linear-gradient(to bottom, #000 65%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+@media (max-width: 1199px) {
+  #senses-canvas {
+    width: min(100%, calc(540px + var(--art-inset))); height: 250px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%), linear-gradient(to bottom, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent, #000 30%), linear-gradient(to bottom, #000 35%, transparent 100%);
+  }
+}
+@media (max-width: 600px) { #senses-canvas { height: 210px; } }
+@media print { #senses-canvas { display: none; } }
+
 // Keep the navigation visible even when Quarto's headroom classes change.
 #quarto-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1030; transform: none !important; }
 #quarto-header.headroom--unpinned, #quarto-header.headroom--pinned { transform: none !important; }

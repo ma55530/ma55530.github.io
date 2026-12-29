@@ -1,6 +1,6 @@
 ---
 title: "Curriculum Vitae"
-body-classes: home-artwork
+body-classes: home-artwork art-cliff
 include-in-header:
   - files/font-preload.html
   - files/art-preload.html
@@ -11,7 +11,7 @@ format:
 
 [[Download PDF](files/Matija-Akrap-CV.pdf)]{.cv-pdf}
 
-[Email](mailto:matija.akrap009@gmail.com) · Leuven, Belgium · [GitHub](https://github.com/ma55530) · [LinkedIn](https://www.linkedin.com/in/matija-akrap-0837ab176/)
+[Email](mailto:matija.akrap009@gmail.com) · Leuven, Belgium · [GitHub](https://github.com/ma55530) · [Google Scholar](https://scholar.google.com/citations?user=5El5cdsAAAAJ)
 
 ## Education
 

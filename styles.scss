@@ -53,6 +53,7 @@ main.content {
   font-size: 1.05rem;
 }
 .navbar-brand, .navbar-title { font-weight: 500; letter-spacing: 0.01em; }
+.is-home .navbar-brand-container { visibility: hidden; }   // Home already has the name as its title
 .navbar .nav-link { color: #555 !important; }
 .navbar .nav-link:hover, .navbar .nav-link.active { color: $link-color !important; }
 
@@ -98,12 +99,31 @@ figure figcaption, .figure-caption { font-size: 0.85rem; color: $text-muted; tex
 hr { opacity: 0.25; margin: 2.5rem auto; width: 30%; }
 
 // ---------- Home ----------
-.home-intro { display: flex; gap: 1.8rem; align-items: flex-start; margin-top: 1rem; }
+.home-intro { display: flex; gap: 1.8rem; align-items: flex-start; margin: 1rem 0 2.2rem; }
 .home-intro > p:first-child, .home-intro > .quarto-figure { flex: 0 0 150px; margin: 0.3rem 0 0 0; }
 .home-intro img.portrait, .home-intro img { width: 150px !important; height: 150px; max-width: none; object-fit: cover; border-radius: 50%; filter: grayscale(15%); }
 @media (max-width: 600px) { .home-intro { flex-direction: column; } }
-.home-links { margin-top: 0.6rem; font-size: 1rem; }
-.home-links a { margin-right: 1rem; }
+// Contact links as icons (files/icons/). The link text stays in the page for screen readers
+// and shows as a small label under the icon on hover or keyboard focus.
+.home-links { margin: 1rem 0 0 -.5rem; }   // -.5rem: the first icon, not its click area, lines up with the text
+.home-links p { display: flex; gap: .1rem; margin: 0; }
+main .home-links a:not(.btn) {
+  display: grid; grid-template-rows: 2.2rem auto; place-items: center; justify-content: center;
+  width: 2.2rem; height: 2.2rem; overflow: hidden;   // 44px to tap; the label sits below, cut off
+  border: 0; white-space: nowrap; font-size: .78rem; line-height: 1; color: transparent; transition: color .2s;
+}
+main .home-links a:not(.btn):is(:hover, :focus-visible) { overflow: visible; color: $link-color; outline-offset: -2px; }
+.home-links a::before {
+  content: ''; width: 1.2rem; height: 1.2rem; background: #5f5a4f; transition: background-color .2s;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  print-color-adjust: exact; forced-color-adjust: none;
+}
+.home-links a:is(:hover, :focus-visible)::before { background: $link-color; }
+.home-links .email { --icon: url("/files/icons/email.svg"); }
+.home-links .github { --icon: url("/files/icons/github.svg"); }
+.home-links .scholar { --icon: url("/files/icons/scholar.svg"); }
+.home-links .x { --icon: url("/files/icons/x.svg"); }
+.home-links .cv { --icon: url("/files/icons/cv.svg"); }
 
 .news-list { list-style: none; padding-left: 0; }
 .news-list li { display: flex; gap: 1rem; margin-bottom: 0.4rem; }
@@ -174,8 +194,6 @@ main.content { width: 100%; min-width: 0; margin-inline: auto; padding-bottom: 4
 h1.title { letter-spacing: -.025em; }
 h2 { letter-spacing: -.015em; }
 .home-intro img { border: 5px solid #fffefc; box-shadow: 0 8px 28px rgba(70, 58, 37, .12); }
-.home-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
-.home-links p { margin-bottom: 0; }
 .pub {
   padding: 1.2rem 1.4rem;
   border: 1px solid $border-color;
@@ -300,6 +318,19 @@ main.content.page-full { max-width: none; width: auto; margin-inline: 0; }
 // Étretat becomes part of the page edge, outside the centered reading column.
 // Adjust these defaults after choosing values in files/art-preview.html.
 :root { --grain-angle: 125deg; --grain-spread: 85%; --grain-opacity: .04; --grain-contrast: 170%; --grain-brightness: 100%; --art-inset: 160px; --art-fade: 68%; --art-height: 900px; }
+// Each page shows another part of the painting (files/senses.js uses these values too).
+// x and y go from 0 (left, top) to 1 (right, bottom).
+body { --art-x: .58; --art-y: .45; --art-zoom: 1; --art-shift: 0px; --art-start: 0%; }        // Home: the arch
+body.art-needle { --art-x: .76; --art-shift: 544px; --art-start: 27%; }                       // Blog: the needle rock
+body.art-sails { --art-x: .31; --art-y: 1; --art-zoom: 1.5; }                                 // Publications: the fishing boats
+body.art-cliff { --art-x: .8; --art-y: .1; --art-zoom: 1.35; }                                // CV: the cliff top
+@media (min-width: 1600px) { body.art-needle { --art-zoom: 1.25; --art-shift: 681px; } }
+@media (max-width: 1199px) {
+  body { --art-x: .5; --art-y: .47; }
+  body.art-needle { --art-x: 0; --art-y: .35; --art-zoom: 2.4; --art-shift: 0px; --art-start: 0%; }
+  body.art-sails { --art-x: .25; --art-y: .82; --art-zoom: 2.2; }
+  body.art-cliff { --art-x: .94; --art-y: .12; --art-zoom: 1.8; }
+}
 body { position: relative; isolation: isolate; }
 body.home-artwork::before {
   content: "";
@@ -312,10 +343,12 @@ body.home-artwork::before {
   height: var(--art-height);
   // Web-sized copies of files/etretat.tif. Absolute URLs so they match the
   // <link rel="preload"> in files/art-preload.html (one download, not two).
-  background: url("/files/etretat-1800.jpg") 58% 45% / auto 100% no-repeat;
+  background: url("/files/etretat-1800.jpg") no-repeat;
   background-image: image-set(url("/files/etretat-1800.webp") type("image/webp"), url("/files/etretat-1800.jpg") type("image/jpeg"));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--art-fade)), linear-gradient(to bottom, #000 65%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent, #000 var(--art-fade)), linear-gradient(to bottom, #000 65%, transparent 100%);
+  background-size: calc(max(100%, var(--art-height) * 1.239) * var(--art-zoom)) auto;   // 1.239: width / height of the painting
+  background-position: min(100% * var(--art-x) + var(--art-shift), (50vw - 340px + var(--art-inset)) * .27) calc(100% * var(--art-y));
+  -webkit-mask-image: linear-gradient(to right, transparent var(--art-start), #000 var(--art-fade)), linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent var(--art-start), #000 var(--art-fade)), linear-gradient(to bottom, #000 65%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -324,15 +357,15 @@ body.home-artwork::before {
     width: min(100%, calc(540px + var(--art-inset)));
     height: 250px;
     background-image: image-set(url("/files/etretat-1400.webp") type("image/webp"), url("/files/etretat-1800.jpg") type("image/jpeg"));
-    background-size: cover;
-    background-position: 50% 47%;
+    background-size: calc(100% * var(--art-zoom)) auto;
+    background-position: calc(100% * var(--art-x)) calc(100% * var(--art-y));
     -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--art-fade)), linear-gradient(to bottom, #000 25%, transparent 100%);
     mask-image: linear-gradient(to right, transparent, #000 var(--art-fade)), linear-gradient(to bottom, #000 25%, transparent 100%);
   }
   .home-artwork #title-block-header { padding-top: 230px; }
 }
 @media (max-width: 600px) {
-  body.home-artwork::before { height: 210px; background-position: 50% 42%; }
+  body.home-artwork::before { height: 210px; }
   .home-artwork #title-block-header { padding-top: 190px; }
 }
 @media print { body.home-artwork::before { display: none; } .home-artwork #title-block-header { padding-top: 0; } }
@@ -475,7 +508,7 @@ details.model-reasoning p:last-child { margin-bottom: .2rem; }
 @media (max-width: 600px) { .compare-table td, .compare-table th { padding: .3rem .3rem !important; } .compare-table table { font-size: .8rem; } }
 
 // /blog and home listings: text on the left; thumbnail on the right with the date under it.
-:is(#listing-listing, #listing-recent-posts) .quarto-post { grid-template-columns: 1fr 11rem; grid-template-rows: auto 1fr; column-gap: 1.6rem; row-gap: 0 !important; align-items: start; }
+:is(#listing-listing, #listing-recent-posts) .quarto-post { grid-template-columns: minmax(0, 1fr) 11rem; grid-template-rows: auto 1fr; column-gap: 1.6rem; row-gap: 0 !important; align-items: start; }
 :is(#listing-listing, #listing-recent-posts) .quarto-post .body { grid-column: 1; grid-row: 1 / span 2; }
 :is(#listing-listing, #listing-recent-posts) .quarto-post .thumbnail { grid-column: 2; grid-row: 1; width: 100%; height: auto; padding: 0; margin: 0; }
 :is(#listing-listing, #listing-recent-posts) .quarto-post .thumbnail a { display: block; line-height: 0; }
@@ -485,15 +518,15 @@ details.model-reasoning p:last-child { margin-bottom: .2rem; }
   image-rendering: pixelated; border-radius: 4px; box-shadow: 0 4px 16px rgba(70, 58, 37, .1);
 }
 @media (max-width: 600px) {
-  :is(#listing-listing, #listing-recent-posts) .quarto-post { grid-template-columns: 1fr 6.5rem; column-gap: 1rem; }
+  :is(#listing-listing, #listing-recent-posts) .quarto-post { grid-template-columns: minmax(0, 1fr) 6.5rem; column-gap: 1rem; }
   :is(#listing-listing, #listing-recent-posts) .quarto-post .body { grid-column: 1; grid-row: 1 / span 2; }
   :is(#listing-listing, #listing-recent-posts) .quarto-post .thumbnail { grid-column: 2; grid-row: 1; }
   :is(#listing-listing, #listing-recent-posts) .quarto-post .metadata { grid-column: 2; grid-row: 2; font-size: .8rem; }
 }
 
 // Home page: a smaller thumbnail than on /blog.
-#listing-recent-posts .quarto-post { grid-template-columns: 1fr 8rem; }
-@media (max-width: 600px) { #listing-recent-posts .quarto-post { grid-template-columns: 1fr 5.5rem; } }
+#listing-recent-posts .quarto-post { grid-template-columns: minmax(0, 1fr) 8rem; }
+@media (max-width: 600px) { #listing-recent-posts .quarto-post { grid-template-columns: minmax(0, 1fr) 5.5rem; } }
 
 // RGB matrix figure (posts/2026-11-08-1st/figures/rgb-matrix.html): photo, marked square, enlarged cells with their numbers.
 .rgb-figure { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: .4rem 0 .2rem; }
@@ -531,3 +564,50 @@ details.model-reasoning p:last-child { margin-bottom: .2rem; }
 
 // #### sub-subsections: a step below ### (25px, 600), still clearly a heading.
 main.content h4 { font-size: 1.1rem; font-weight: 600; margin-top: 1.9rem; margin-bottom: .6rem; letter-spacing: -.005em; }
+
+// ---------- Reading ----------
+h1, h2, h3, h4, .description { text-wrap: balance; }                    // no single word on the last line
+main p, figcaption { text-wrap: pretty; }
+
+// Posts use # to ####: four clear steps, all smaller than the post title.
+.blog-article h1.title { font-size: 2.6rem; line-height: 1.08; }
+.blog-article main section > h1 { font-size: 1.85rem; margin: 3.4rem 0 .9rem; }
+.blog-article main section > h2 { font-size: 1.45rem; margin: 2.6rem 0 .7rem; }
+.blog-article main section > h3 { font-size: 1.18rem; margin: 2rem 0 .5rem; }
+.blog-article main section > h4 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; font-style: italic; }
+@media (max-width: 600px) {
+  .blog-article h1.title { font-size: 2.15rem; }
+  .blog-article main section > h1 { font-size: 1.65rem; margin-top: 2.8rem; }
+}
+
+// Post header: tag, title, description, then date and read time on one line.
+// (The long selector is needed to win over Quarto's own.)
+.blog-article #title-block-header.quarto-title-block.default {
+  .quarto-title { display: flex; flex-direction: column; }
+  .quarto-categories { order: -1; margin: 0 0 .5rem; }
+  .description { margin-top: .7rem; line-height: 1.4; }
+  .quarto-title-meta {
+    display: flex; flex-wrap: wrap; gap: 0 .5em; margin-top: 1rem; padding-bottom: 1rem;
+    border-bottom: 1px solid $border-color; color: $text-muted; font-size: .95rem;
+  }
+  .quarto-title-meta > div { display: flex; gap: .5em; }
+  .quarto-title-meta > div + div::before { content: '·'; }
+  .quarto-title-meta p { margin: 0; }
+  .quarto-title-meta-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   // still read aloud
+}
+
+// Small labels. The fonts have no real small caps, so browsers shrink the capitals: a larger, heavier start keeps them readable.
+.quarto-title .quarto-categories .quarto-category, div.quarto-listing .quarto-post .listing-categories .listing-category, .pub .pub-links, .cv-pdf {
+  font-size: .95rem; font-weight: 500; letter-spacing: .05em; text-transform: lowercase; opacity: 1;
+}
+.quarto-category a, .pub-links a, .cv-pdf a { font-weight: inherit; }
+
+// Lists of posts: the title leads, the description steps back.
+.quarto-post .listing-title a { font-weight: 500; }
+.quarto-post .listing-title { margin-bottom: .2rem; }
+.quarto-post .listing-description { margin-top: .4rem; font-size: .95rem; line-height: 1.5; }
+.pub > :last-child { margin-bottom: 0; }
+
+// Soft cross-fade from page to page. Browsers without this feature just switch.
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+#quarto-header { view-transition-name: header; }   // the menu stays still

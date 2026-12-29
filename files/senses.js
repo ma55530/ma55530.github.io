@@ -25,11 +25,12 @@
     cell = W < 520 ? 12 : 14; cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
     const mk = () => { const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; return o; };
 
-    // Layer 0: the painting.
+    // Layer 0: the painting. The --art-* values in styles.scss say which part this page shows.
+    const css = getComputedStyle(body), num = name => parseFloat(css.getPropertyValue(name));
     const paint = mk(), pc = paint.getContext('2d');
-    const narrow = innerWidth < 1200, k = narrow ? Math.max(W / img.width, H / img.height) : H / img.height;
-    const dw = img.width * k * dpr, dh = img.height * k * dpr;
-    pc.drawImage(img, (cv.width - dw) * (narrow ? .5 : .58), (cv.height - dh) * (narrow ? .47 : .45), dw, dh);
+    const k = Math.max(W / img.width, H / img.height) * num('--art-zoom') * dpr, dw = img.width * k, dh = img.height * k;
+    const dx = Math.min((cv.width - dw) * num('--art-x') + num('--art-shift') * dpr, cv.width * .27);   // .27: nothing shows left of this
+    pc.drawImage(img, dx, (cv.height - dh) * num('--art-y'), dw, dh);
 
     // One colour per cell.
     const small = document.createElement('canvas'); small.width = cols; small.height = rows;

@@ -2,7 +2,9 @@
 title: "Matija Akrap"
 pagetitle: "Matija Akrap"
 title-block-banner: false
-body-classes: home-artwork
+body-classes: home-artwork is-home
+image: files/share.jpg   # picture for shared links; without this line, the portrait is used
+image-alt: "Matija Akrap: a Monet painting of the cliffs at Étretat that turns into pixels and numbers"
 include-in-header:
   - files/font-preload.html
   - files/art-preload.html
@@ -29,11 +31,11 @@ It is important to achieve an understanding and interpretability of how frontier
 ensuring that their internal processes are transparent, reliable, and aligned with human values.
 
 ::: {.home-links}
-[Email](mailto:matija.akrap009@gmail.com)
-[GitHub](https://github.com/ma55530)
-[LinkedIn](https://www.linkedin.com/in/matija-akrap-0837ab176/)
-[X](https://x.com/guy2vec)
-[CV](cv.qmd)
+[Email](mailto:matija.akrap009@gmail.com){.email}
+[GitHub](https://github.com/ma55530){.github}
+[Google Scholar](https://scholar.google.com/citations?user=5El5cdsAAAAJ){.scholar}
+[X](https://x.com/guy2vec){.x}
+[CV](cv.qmd){.cv}
 :::
 :::
 :::

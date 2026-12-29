@@ -4,12 +4,20 @@ project:
   resources:
     - files/
     - "!files/**/.DS_Store"
+    - favicon.ico             # for browsers that cannot use the SVG icon
+    - apple-touch-icon.png    # home-screen icon on phones
 
 website:
   title: "Matija Akrap"
   site-url: "https://ma55530.github.io"
   description: "Matija Akrap — ML and interpretability research, notes and writing."
-  favicon: files/favicon.svg
+  favicon: files/magpie.svg
+  image: files/share.jpg    # the picture people see when a link to the site is shared (1200 x 630)
+  image-alt: "Matija Akrap: a Monet painting of the cliffs at Étretat that turns into pixels and numbers"
+  open-graph: true
+  twitter-card:
+    creator: "@guy2vec"
+    card-style: summary_large_image
   page-navigation: false
   back-to-top-navigation: false
   navbar:

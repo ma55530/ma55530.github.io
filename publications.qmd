@@ -1,6 +1,6 @@
 ---
 title: "Publications"
-body-classes: home-artwork
+body-classes: home-artwork art-sails
 include-in-header:
   - files/font-preload.html
   - files/art-preload.html
@@ -13,7 +13,7 @@ include-in-header:
 [[Matija Akrap]{.me}, Andrija Bilić, Roko Šimpraga, Fran Račić, Luka Čuturilo]{.pub-authors}\
 [Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026), co-located with ACL 2026, pp. 30–36]{.pub-venue}
 
-Fine-tuned transformer models to detect evasive answers in political question–answer dialogues (CLARITY shared task).
+Fine-tuned transformer models to detect evasive answers in political question–answer dialogues.
 
 [[paper](https://aclanthology.org/2026.semeval-1.5.pdf) [bibtex](https://aclanthology.org/2026.semeval-1.5.bib)]{.pub-links}
 :::

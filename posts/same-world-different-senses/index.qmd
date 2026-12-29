@@ -11,6 +11,10 @@ resources:
   - figures/pointcloud.js   # loaded by the 3D point cloud figures
 image: figures/waltz-3-astra.png   # thumbnail on the /blog page
 image-alt: "Pixel picture of a couple dancing a waltz under a chandelier, drawn by GPT-6-Astra"
+open-graph:
+  image: share.jpg   # picture for shared links (1200 x 630); without this line, `image` is used
+twitter-card:
+  image: share.jpg
 ---
 
 

@@ -1,5 +1,9 @@
 ---
 title: "Blog"
+body-classes: home-artwork art-needle
+include-in-header:
+  - files/font-preload.html
+  - files/art-preload.html
 listing:
   contents: posts
   sort: "date desc"
